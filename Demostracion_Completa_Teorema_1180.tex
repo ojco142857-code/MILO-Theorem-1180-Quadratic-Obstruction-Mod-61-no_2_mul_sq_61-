@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#1180 de MILO}\\[0.5em]
+{\large Obstrucci\'on de Car\'acter Cuadr\'atico del Factor $2$ en $\mathbb{Z}/61\mathbb{Z}$ y Exclusi\'on de $61 \mid G$ en $N_3$}\\[0.5em]
+{\normalsize Identificador Lean 4: \path{no_2_mul_sq_61}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento expone la demostraci\'on paso a paso, completa y autocontenida del Teorema \#1180 del \'Indice Maestro de MILO (\path{no_2_mul_sq_61}, Secci\'on 8.83) y de sus cinco motores estructurales asociados. El problema de fondo es la existencia de un cuadrado m\'agico $3\times 3$ estrictamente positivo de nueve cuadrados perfectos distintos ($+z_i^2 > 0$, $z_i \in \mathbb{Z}_{>0}$, primitivos, con las ocho sumas m\'agicas iguales a $3E^2$). Con los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) cerrados incondicionalmente, la Secci\'on 8.83 ataca la rama $c = 2$ del nivel triprimo $N_3$ con $17 \mid m_G$, donde la ecuaci\'on fundamental adopta la forma
+\[
+G^2 + 8L_0^2 = 289N_*, \qquad \gcd(G, N_*) = 1, \qquad G = d' G_1.
+\]
+El quinto primo de escape en la escalera de $d'$ es $p = 61$. El Teorema \#1180 proporciona la obstrucci\'on cuadr\'atica exacta en $\mathbb{Z}/61\mathbb{Z}$ que impide $61 \mid G$ cuando $N_*$ es residuo cuadr\'atico m\'odulo $61$.
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#1180 (\path{no_2_mul_sq_61}).}
+\textit{Sea $n \in \mathbb{Z}/61\mathbb{Z}$. Si $\operatorname{IsSquare}(n)$ (existe $x \in \mathbb{Z}/61\mathbb{Z}$ tal que $n = x^2$) y $n \neq 0$, entonces $\neg\operatorname{IsSquare}(2n)$ (no existe $y \in \mathbb{Z}/61\mathbb{Z}$ tal que $2n = y^2$).}
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1 (\path{criterio_euler_y_raiz_primitiva_2_mod61}):} c\'alculo exacto de $2^{30} \equiv -1 \pmod{61}$ y certificaci\'on de que $2$ tiene orden multiplicativo exacto $60$ en $(\mathbb{Z}/61\mathbb{Z})^\times$.
+\item \textbf{Motor 2 (\path{bicondicional_intercambio_cuadrados_mod61}):} demostraci\'on de la equivalencia $\operatorname{IsSquare}(2n) \iff \neg\operatorname{IsSquare}(n)$ para todo $n \in (\mathbb{Z}/61\mathbb{Z})^\times$.
+\item \textbf{Motor 3 (\path{generalizacion_campo_no_cuadrado} y \path{familia_primos_5mod8_escalera}):} extensi\'on a cualquier cuerpo conmutativo $K$ y a todos los primos $p \in \{5, 29, 37, 61, 109\}$ ($p \equiv 5 \pmod 8$) de la Secci\'on 8.83.
+\item \textbf{Motor 4 (\path{puente_diofantino_N3_exclusion_61}):} deducci\'on formal de $61 \nmid G$ en $G^2 + 8L_0^2 = 289N_*$ bajo $\gcd(G, N_*)=1$ e $\operatorname{IsSquare}(N_* \bmod 61)$, y su impacto cuantitativo sobre las cotas de $N_*$.
+\item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_1180}):} testigos exactos que muestran la necesidad de $n \neq 0$, $\operatorname{IsSquare}(n)$ y $p \equiv 5 \pmod 8$ ($p = 73$ y $p = 97$).
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema \#1180 y sus motores cierran incondicionalmente la obstrucci\'on cuadr\'atica del factor $2$ en $\mathbb{Z}/61\mathbb{Z}$ y excluyen $61 \mid G$ en el sector $\operatorname{IsSquare}(N_* \bmod 61)$ de la rama $c = 2$ ($17 \mid m_G$) de $N_3$. No cierran por s\'i solos la totalidad del nivel triprimo $N_3$ ni resuelven el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostraci\'on exacta del Teorema \#1180 v\'ia criterio de Euler}
+
+Trabajamos en el cuerpo finito $\mathbb{F}_{61} = \mathbb{Z}/61\mathbb{Z}$, ya que $61$ es primo ($61 > 1$ y ninguno de los primos $2, 3, 5, 7 \le \sqrt{61}$ divide a $61$).
+
+\begin{enumerate}
+\item \textbf{Evaluaci\'on exacta de $2^{30} \bmod 61$:} calculamos las potencias sucesivas de $2$ m\'odulo $61$ mediante exponenciaci\'on binaria exacta:
+\begin{align*}
+2^1 &= 2, \quad 2^2 = 4, \quad 2^3 = 8, \quad 2^4 = 16, \quad 2^5 = 32, \\
+2^6 &= 64 \equiv 3 \pmod{61}, \qquad 2^{12} \equiv 3^2 = 9 \pmod{61}, \\
+2^{15} &\equiv 9 \cdot 8 = 72 \equiv 11 \pmod{61}, \\
+2^{20} &\equiv 2^{15} \cdot 2^5 \equiv 11 \cdot 32 = 352 = 5\cdot 61 + 47 \equiv 47 \pmod{61}, \\
+2^{30} &\equiv (2^{15})^2 \equiv 11^2 = 121 = 2\cdot 61 - 1 \equiv 60 \equiv -1 \pmod{61}.
+\end{align*}
+En particular, $(2 : \mathbb{F}_{61})^{30} = 60 \neq 1$ y $(2 : \mathbb{F}_{61}) \neq 0$.
+
+\item \textbf{Reducci\'on por contradicci\'on:} supongamos que $n \in \mathbb{F}_{61}$ cumple $n \neq 0$, $\operatorname{IsSquare}(n)$ y $\operatorname{IsSquare}(2n)$. Entonces existen $x, y \in \mathbb{F}_{61}$ tales que
+\[
+n = x^2 \qquad \text{y} \qquad 2n = y^2.
+\]
+\item \textbf{No nulidad de $x$:} si fuera $x = 0$, tendr\'iamos $n = x^2 = 0$, contradiciendo $n \neq 0$. Luego $x \neq 0$ y $x$ es invertible en el cuerpo $\mathbb{F}_{61}$.
+\item \textbf{Cociente $z = y/x$:} definimos $z = y \cdot x^{-1} \in \mathbb{F}_{61}$. Elevando al cuadrado:
+\[
+z^2 = y^2 \cdot (x^2)^{-1} = (2n) \cdot n^{-1} = 2.
+\]
+Adem\'as $z \neq 0$, pues si $z = 0$ resultar\'ia $0 = z^2 = 2$ en $\mathbb{F}_{61}$, imposible.
+\item \textbf{Aplicaci\'on del peque\~no teorema de Fermat:} como $z \in \mathbb{F}_{61}^\times$ y $|\mathbb{F}_{61}^\times| = 60$, el teorema de Fermat (\path{ZMod.pow_card_sub_one_eq_one}) asegura $z^{60} = 1$. Por consiguiente:
+\[
+2^{30} = (z^2)^{30} = z^{60} = 1 \quad \text{en } \mathbb{F}_{61}.
+\]
+Esto contradice el c\'alculo exacto $2^{30} = 60 \neq 1$. Por tanto $\neg\operatorname{IsSquare}(2n)$.
+\end{enumerate}
+
+\section{Paso 2: Ra\'iz primitiva e intercambio biyectivo en $\mathbb{F}_{61}^\times$ (Motores 1 y 2)}
+
+Del Paso 1 obtenemos inmediatamente $\neg\operatorname{IsSquare}(2)$ tomando $n = 1 = 1^2 \neq 0$. M\'as a\'un, las potencias ya calculadas muestran que $2$ no solo es no residuo cuadr\'atico, sino una **ra\'iz primitiva** m\'odulo $61$. En efecto, el orden $d = \operatorname{ord}_{61}(2)$ divide a $|\mathbb{F}_{61}^\times| = 60 = 2^2 \cdot 3 \cdot 5$. Si fuera $d < 60$, entonces $d$ dividir\'ia a alguno de los tres divisores propios maximales de $60$:
+\[
+\frac{60}{2} = 30, \qquad \frac{60}{3} = 20, \qquad \frac{60}{5} = 12.
+\]
+Sin embargo, en el Paso 1 comprobamos en aritm\'etica exacta:
+\[
+2^{30} \equiv 60 \neq 1, \qquad 2^{20} \equiv 47 \neq 1, \qquad 2^{12} \equiv 9 \neq 1, \qquad 2^{60} \equiv (-1)^2 = 1 \pmod{61}.
+\]
+Luego $\operatorname{ord}_{61}(2) = 60$ y $\mathbb{F}_{61}^\times = \langle 2 \rangle$ (\path{criterio_euler_y_raiz_primitiva_2_mod61}).
+
+Esta estructura c\'iclica explica de golpe el Motor 2 (\path{bicondicional_intercambio_cuadrados_mod61}): todo elemento $n \in \mathbb{F}_{61}^\times$ se escribe de manera \'unica como $n = 2^k$ con $0 \le k < 60$. Los $30$ residuos cuadr\'aticos no nulos corresponden exactamente a los exponentes pares ($k = 2m$, con ra\'iz $\pm 2^m$) y los $30$ no residuos a los exponentes impares ($k = 2m+1$). Al multiplicar por $2$, el exponente cambia de $k$ a $k + 1 \pmod{60}$, invirtiendo la paridad:
+\[
+\operatorname{IsSquare}(2n) \iff k + 1 \text{ es par} \iff k \text{ es impar} \iff \neg\operatorname{IsSquare}(n).
+\]
+As\'i, la aplicaci\'on $n \mapsto 2n$ es una biyecci\'on involutiva (m\'odulo cuadrados) que intercambia los $30$ residuos cuadr\'aticos no nulos y los $30$ no residuos de $\mathbb{Z}/61\mathbb{Z}$.
+
+\section{Paso 3: Generalizaci\'on a cuerpos arbitrarios y escalera de primos $p \equiv 5 \pmod 8$ (Motor 3)}
+
+Obs\'ervese que los puntos 2--4 del Paso 1 no utilizan que el anillo base sea finito: solo requieren que $K$ sea un cuerpo conmutativo y que $c \in K$ satisfaga $\neg\operatorname{IsSquare}(c)$. Si $n = x^2 \neq 0$ y $cn = y^2$ en $K$, entonces $x \neq 0$ y el elemento $y/x \in K$ verifica
+\[
+\left(\frac{y}{x}\right)^2 = \frac{y^2}{x^2} = \frac{cn}{n} = c,
+\]
+en contradicci\'on con $\neg\operatorname{IsSquare}(c)$. Esto demuestra \path{generalizacion_campo_no_cuadrado}.
+
+Aplicando este principio a $K = \mathbb{Z}/p\mathbb{Z}$ y $c = 2$ para cualquier primo $p \equiv 5 \pmod 8$, la segunda ley suplementaria de reciprocidad cuadr\'atica (o el criterio de Euler $2^{(p-1)/2} \equiv -1 \pmod p$) garantiza $\neg\operatorname{IsSquare}(2 : \mathbb{Z}/p\mathbb{Z})$. En la escalera de la Secci\'on 8.83 intervienen exactamente cinco primos de escape con $p \equiv 5 \pmod 8$, resumidos en la Tabla 1 junto con su contraste frente a los primos $p \equiv 1 \pmod 8$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+\textbf{Primo $p$} & \textbf{$p \bmod 8$} & \textbf{$(p-1)/2$} & \textbf{$2^{(p-1)/2} \bmod p$} & \textbf{$(2/p)$} & \textbf{Regla en $\mathbb{F}_p^\times$} \\
+\hline
+$5$ & $5$ & $2$ & $4 \equiv -1$ & $-1$ & $\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+$29$ & $5$ & $14$ & $28 \equiv -1$ & $-1$ & $\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+$37$ & $5$ & $18$ & $36 \equiv -1$ & $-1$ & $\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+$61$ & $5$ & $30$ & $60 \equiv -1$ & $-1$ & Teorema \#1180 ($\operatorname{ord}_{61}(2)=60$) \\
+$109$ & $5$ & $54$ & $108 \equiv -1$ & $-1$ & $\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+\hline
+$73$ & $1$ & $36$ & $1$ ($32^2 \equiv 2$) & $+1$ & $\neg\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+$97$ & $1$ & $48$ & $1$ ($14^2 \equiv 2$) & $+1$ & $\neg\operatorname{IsSquare}(n) \Rightarrow \neg\operatorname{IsSquare}(2n)$ \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on exacta del criterio de Euler para $c = 2$ en los primos de la Secci\'on 8.83.}
+\end{center}
+
+\section{Paso 4: Puente diof\'antico en $N_3$ y necesidad de hip\'otesis (Motores 4 y 5)}
+
+Mostramos ahora c\'omo el Teorema \#1180 elimina el factor $61 \mid G$ en la ecuaci\'on diof\'antica
+\[
+G^2 + 8L_0^2 = 289N_*, \qquad \gcd(G, N_*) = 1,
+\]
+de la Secci\'on 8.83 (\path{puente_diofantino_N3_exclusion_61}).
+\begin{enumerate}
+\item Supongamos que $61 \mid G$ y que $N_*$ es residuo cuadr\'atico m\'odulo $61$, es decir $\operatorname{IsSquare}(N_* : \mathbb{Z}/61\mathbb{Z})$.
+\item Como $\gcd(G, N_*) = 1$ y $61$ es primo, no puede ocurrir $61 \mid N_*$ (de lo contrario $61 \mid \gcd(G, N_*) = 1$, imposible). Por consiguiente $(N_* : \mathbb{Z}/61\mathbb{Z}) \neq 0$.
+\item Proyectando $G^2 + 8L_0^2 = 289N_*$ al cuerpo $\mathbb{Z}/61\mathbb{Z}$ y sustituyendo $G \equiv 0 \pmod{61}$ y $289 = 17^2$, resulta
+\[
+8L_0^2 = 17^2 N_* \quad \text{en } \mathbb{Z}/61\mathbb{Z}.
+\]
+\item Como $17 \not\equiv 0 \pmod{61}$, multiplicamos ambos miembros por $2 \cdot (17^{-1})^2$:
+\[
+2N_* = \frac{16L_0^2}{17^2} = \left(\frac{4L_0}{17}\right)^2 \quad \text{en } \mathbb{Z}/61\mathbb{Z}.
+\]
+Esto certifica $\operatorname{IsSquare}(2N_* : \mathbb{Z}/61\mathbb{Z})$.
+\item Aplicando el Teorema \#1180 a $n = (N_* : \mathbb{Z}/61\mathbb{Z})$, que es no nulo y cuadrado, obtenemos contradicci\'on. Luego $61 \nmid G$.
+\end{enumerate}
+
+Consecuencia cuantitativa en la Secci\'on 8.83: descartado $61 \mid G$ (junto con $5, 29, 37, 41 \nmid G$), el teorema \path{escalera_d_prima_61_a_113} fuerza $d' \ge 73$. Con $G_1 \ge 41\,761$, resulta $G = d' G_1 \ge 73 \cdot 41\,761 = 3\,048\,553$, de donde $G^2 \ge 9\,293\,675\,393\,809$. En $m_0 = 9$ ($289N_* \ge G^2$) se obtiene
+\[
+N_* \ge \left\lceil \frac{3\,048\,553^2}{289} \right\rceil = 32\,158\,046\,346,
+\]
+y en $m_0 = 1$ ($2601N_* \ge G^2$) se obtiene $N_* \ge \lceil 3\,048\,553^2 / 2601 \rceil = 3\,573\,116\,261$, ambos valores confirmados en aritm\'etica exacta por SymPy.
+
+Por \'ultimo, el Motor 5 (\path{necesidad_hipotesis_y_testigos_1180}) verifica cuatro testigos exactos que muestran la optimalidad de las hip\'otesis:
+\begin{itemize}
+\item Sin $n \neq 0$: en $\mathbb{Z}/61\mathbb{Z}$, $0 = 0^2$ y $2\cdot 0 = 0^2$ son ambos cuadrados.
+\item Sin $\operatorname{IsSquare}(n)$: en $\mathbb{Z}/61\mathbb{Z}$, $n = 2 \neq 0$ no es cuadrado, pero $2\cdot 2 = 4 = 2^2$ s\'i es cuadrado.
+\item Sin $p \equiv 5 \pmod 8$: en $\mathbb{Z}/73\mathbb{Z}$ ($73 \equiv 1 \pmod 8$), $n = 1 = 1^2 \neq 0$ cumple $2\cdot 1 = 32^2$ ($32^2 = 1024 = 14\cdot 73 + 2$); y en $\mathbb{Z}/97\mathbb{Z}$ ($97 \equiv 1 \pmod 8$), $n = 1 = 1^2 \neq 0$ cumple $2\cdot 1 = 14^2$ ($14^2 = 196 = 2\cdot 97 + 2$).
+\end{itemize}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete est\'a compuesto por dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema1180No2MulSq61.lean}: extracto fiel y autocontenido de \path{no_2_mul_sq_61} desde \path{FORMAL_N3/EscaleraSuperiorYMod289_61_8_83.lean} (l\'ineas 39--54), con \path{EXIT_CODE_1 = 0}.
+\item \path{Teorema1180No2MulSq61Verificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_1180_maestro}, con \path{EXIT_CODE_2 = 0}.
+\end{itemize}
+El script independiente \path{PRUEBAS/verificar_teorema_1180_sympy.py} (SymPy 1.14.0) confirm\'o \path{ALL_OK} para todas las potencias m\'odulo $61$, la partici\'on $30 + 30$ de $\mathbb{F}_{61}^\times$, los s\'imbolos de Legendre en $\{5,29,37,61,73,97,109\}$ y las cotas exactas $32\,158\,046\,346$ y $3\,573\,116\,261$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{no_2_mul_sq_61} & Teorema \#1180 oficial (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{criterio_euler_y_raiz_primitiva_2_mod61} & Motor 1: $2^{30}=-1$ y orden $60$ (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{bicondicional_intercambio_cuadrados_mod61} & Motor 2: intercambio $30 \leftrightarrow 30$ (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{generalizacion_campo_no_cuadrado} & Motor 3a: cuerpos conmutativos $K$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{familia_primos_5mod8_escalera} & Motor 3b: primos $\{5,29,37,61,109\}$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{puente_diofantino_N3_exclusion_61} & Motor 4: exclusi\'on $61 \nmid G$ en $N_3$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_1180} & Motor 5: testigos $0, 2, 73, 97$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_1180_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas presentan \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#1180 cierra de forma incondicional la obstrucci\'on multiplicativa del factor $2$ en $\mathbb{Z}/61\mathbb{Z}$ y bloquea $61 \mid G$ en el sector $\operatorname{IsSquare}(N_* \bmod 61)$ de la Secci\'on 8.83; el cierre global del nivel triprimo $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ siguen abiertos en el proyecto MILO.
+
+\end{document}

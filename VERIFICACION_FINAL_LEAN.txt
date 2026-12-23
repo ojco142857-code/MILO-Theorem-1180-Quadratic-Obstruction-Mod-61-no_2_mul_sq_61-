@@ -1,0 +1,43 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #1180 de MILO — no_2_mul_sq_61 (Seccion 8.83)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 13:04:00
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/EscaleraSuperiorYMod289_61_8_83.lean (lineas 39-54)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema1180No2MulSq61.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema1180No2MulSq61Verificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_83.no_2_mul_sq_61
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.criterio_euler_y_raiz_primitiva_2_mod61
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.bicondicional_intercambio_cuadrados_mod61
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.generalizacion_campo_no_cuadrado
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.familia_primos_5mod8_escalera
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.puente_diofantino_N3_exclusion_61
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.necesidad_hipotesis_y_testigos_1180
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1180.teorema_1180_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_1180_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (2^30 == 60 mod 61, ord_61(2) == 60, particion 30+30,
+  primos {5,29,37,61,109} vs {73,97}, cotas 32158046346 y 3573116261).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).

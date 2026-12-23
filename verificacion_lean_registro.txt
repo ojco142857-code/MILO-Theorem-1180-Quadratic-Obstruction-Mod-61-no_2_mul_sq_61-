@@ -1,0 +1,17 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #1180 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 13:03:56
+MODULO_1: Teorema1180No2MulSq61.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_83.no_2_mul_sq_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema1180No2MulSq61Verificado.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_83.no_2_mul_sq_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.criterio_euler_y_raiz_primitiva_2_mod61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.bicondicional_intercambio_cuadrados_mod61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.generalizacion_campo_no_cuadrado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.familia_primos_5mod8_escalera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.puente_diofantino_N3_exclusion_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.necesidad_hipotesis_y_testigos_1180' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1180.teorema_1180_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
